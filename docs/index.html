@@ -43,9 +43,11 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.tot td{font-weight:600;border-bottom:0}
 .scen td:nth-child(3),.scen th:nth-child(3){color:var(--tx);font-weight:500}
 hr{border:0;border-top:1px solid var(--ln);margin:80px 0 20px}
-.proto{border:1px solid var(--ln);margin:20px 0 6px;background:var(--bg2)}
-.proto iframe{display:block;width:100%;height:900px;border:0}
-@media(max-width:700px){.proto iframe{height:760px}h1{font-size:34px}.lead{font-size:18px}.page{padding-top:64px}}
+body{overflow-x:hidden}
+.proto{position:relative;z-index:2;background:#fff;width:100vw;max-width:none!important;margin:28px 0 8px calc(50% - 50vw);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.proto iframe{display:block;width:100%;max-width:1280px;margin:0 auto;height:760px;border:0}
+@media(min-width:1120px){.proto{margin-left:calc(180px - 50vw)}}
+@media(max-width:700px){.proto iframe{height:680px}h1{font-size:34px}.lead{font-size:18px}.page{padding-top:64px}}
 .sim{margin:20px 0 8px;border-top:1px solid var(--tx)}
 .field{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--ln)}
 .field label{font-size:14px;color:var(--mu)}
@@ -109,9 +111,9 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--tx);
 
 <p class="byline">Case de produto conceitual · João Victor Betônico · 2026</p>
 
-<p class="lead">O Minha Reserva é um aporte programado em CDB que o cliente pode ativar ao contratar um consórcio pelo app do Itaú. Parte do que ele paga todo mês vai para o consórcio, e parte vira uma reserva com liquidez diária.</p>
+<p class="lead">O Minha Reserva é um aporte programado em CDB que o cliente pode ativar ao contratar um consórcio pelo aplicativo do Itaú. O pagamento mensal passa a ter dois destinos: a parcela do consórcio e uma reserva com liquidez diária.</p>
 
-<p>O índice de exclusão de consórcios do Banco Central estava em 48,6% em dezembro de 2024. Com a reserva, o cliente tem dinheiro para um imprevisto, um lance ou uma amortização sem precisar sair do grupo. No cenário base, o produto gera R$ 1,11 milhão de resultado incremental para o Itaú no primeiro ano. O MVP serve para testar se a integração faz o cliente manter os aportes por mais tempo do que manteria com os dois produtos contratados em separado.</p>
+<p>Em dezembro de 2024, o índice de exclusão de consórcios do Banco Central era de 48,6%. Com a reserva, o cliente dispõe de recursos para imprevistos, lances ou amortizações sem precisar deixar o grupo. No cenário base, o resultado incremental estimado para o Itaú é de R$ 1,11 milhão no primeiro ano. O MVP tem como objetivo verificar se a integração aumenta a persistência dos aportes em comparação com a contratação separada dos dois produtos.</p>
 
 <nav class="toc">
   <a href="#porque">Por que este case</a>
@@ -129,29 +131,29 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--tx);
 
 <h2 id="porque">Por que este case</h2>
 
-<p>Escolhi o consórcio porque é um negócio que cresce no Itaú, e porque o banco quer que o cliente resolva a vida financeira dentro do app, usando a integração entre produtos para atrair e fidelizar.</p>
+<p>Escolhi o consórcio por ser uma linha de negócio em crescimento no Itaú e porque a estratégia do banco é concentrar a vida financeira do cliente no aplicativo, com a integração entre produtos como forma de atrair e fidelizar.</p>
 
-<p>O mais difícil foi decidir o formato. O Itaú já vende as modalidades de consórcio que existem no mercado, como lance fixo e parcela reduzida, então mais uma modalidade acrescentaria pouco. Mexer no funcionamento do grupo também esbarraria na regulação de consórcios. Em vez de criar um produto, desenhei um mecanismo: o Minha Reserva une duas funcionalidades que já existem e já são regulamentadas, o consórcio com parcela reduzida e o investimento programado em CDB. O valor está em juntar as duas.</p>
+<p>A decisão mais difícil foi o formato. O Itaú já oferece as modalidades de consórcio disponíveis no mercado, como lance fixo e parcela reduzida, de modo que uma nova modalidade agregaria pouco. Alterar o funcionamento do grupo, por sua vez, encontraria limites na regulação de consórcios. Por isso, em vez de um produto novo, propus um mecanismo: o Minha Reserva combina duas funcionalidades já existentes e regulamentadas, o consórcio com parcela reduzida e o investimento programado em CDB. O valor da proposta está na integração entre elas.</p>
 
 <h2 id="contexto">Contexto</h2>
 
-<p>No app do Itaú, o cliente já encontra serviços bancários, crédito, investimentos e consórcios. Com tudo no mesmo lugar, dá para combinar dois desses produtos numa contratação só.</p>
+<p>O aplicativo do Itaú reúne serviços bancários, crédito, investimentos e consórcios. Como esses produtos já estão no mesmo ambiente, é possível combinar dois deles em uma única contratação.</p>
 
-<p>O consórcio cresce dentro do banco. A receita de administração chegou a R$ 1,98 bilhão em 2025, alta de 27,5% no ano. O Itaú também já oferece modalidades para perfis diferentes, como lance fixo e parcela reduzida, com contratação digital.</p>
+<p>O consórcio é um negócio em expansão no banco. A receita de administração atingiu R$ 1,98 bilhão em 2025, com alta de 27,5% no ano. O Itaú também já oferece modalidades para perfis diferentes, como lance fixo e parcela reduzida, com contratação digital.</p>
 
 <p class="src">Fontes: Demonstrações Financeiras IFRS do Itaú, Nota 22, 2025; comunicado de lançamento de modalidades de consórcio, maio de 2026.</p>
 
 <h2 id="problema">Problema</h2>
 
-<p>Poucos brasileiros conseguem guardar dinheiro. Em 2025, 33% formaram algum tipo de reserva (ANBIMA). Entre quem ganha mais de cinco salários mínimos, só metade diz poupar com frequência (Observatório Febraban).</p>
+<p>A formação de reservas ainda é limitada no Brasil. Em 2025, 33% dos brasileiros guardaram algum valor (ANBIMA). Entre as pessoas com renda acima de cinco salários mínimos, apenas metade afirma poupar com frequência (Observatório Febraban).</p>
 
-<p>E a renda já chega comprometida. As famílias gastam 29,0% da renda mensal disponível com dívidas (Banco Central), 29,3% têm contas em atraso e 19,3% comprometem mais da metade do que ganham com dívidas (CNC, out/2026).</p>
+<p>Ao mesmo tempo, a renda das famílias está comprometida. O pagamento de dívidas consome 29,0% da renda mensal disponível (Banco Central), 29,3% das famílias têm contas em atraso e 19,3% comprometem mais da metade da renda com dívidas (CNC, out/2026).</p>
 
-<p>Pesquisas da ABAC mostram que parte dos consumidores usa o consórcio justamente para se obrigar a guardar dinheiro. Poupar sozinho depende de uma decisão todo mês. A parcela, depois de contratada, é paga sem que o cliente precise decidir nada.</p>
+<p>Pesquisas da ABAC indicam que parte dos consumidores recorre ao consórcio como forma de se comprometer a poupar. A poupança voluntária exige uma decisão a cada mês, enquanto a parcela do consórcio, uma vez contratada, é paga de forma recorrente.</p>
 
 <h3>Exclusão de consorciados</h3>
 
-<p>O índice de exclusão do Banco Central compara as cotas excluídas com o total de cotas dos grupos ativos. Em dezembro de 2024 eram 10,75 milhões de cotas excluídas, o que dá um índice de 48,6%. O próprio Banco Central considera esse nível alto.</p>
+<p>O índice de exclusão do Banco Central mede a proporção entre cotas excluídas e o total de cotas de grupos ativos. Em dezembro de 2024, havia 10,75 milhões de cotas excluídas, o que corresponde a um índice de 48,6%, patamar considerado elevado pelo próprio Banco Central.</p>
 
 <table>
   <thead><tr><th>Segmento</th><th class="n">Índice de exclusão</th></tr></thead>
@@ -165,42 +167,42 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--tx);
 </table>
 <p class="src">Data-base: dezembro de 2024.</p>
 
-<p>Quem passa por um imprevisto pode precisar de dinheiro na hora. O Minha Reserva quer dar esse dinheiro ao cliente sem que ele tenha de sair do consórcio.</p>
+<p>Diante de um imprevisto, o cliente pode precisar de recursos imediatos. O Minha Reserva busca oferecer esse acesso sem que ele precise sair do consórcio.</p>
 
-<div class="note"><b>Hipótese.</b> A disciplina de pagar o consórcio pode ajudar o cliente a formar uma reserva própria. Se a poupança vier junto com a mensalidade, os aportes podem ficar mais regulares, e a contratação fica mais atraente para alguns perfis de cliente.</div>
+<div class="note"><b>Hipótese.</b> A disciplina de pagamento do consórcio pode ajudar o cliente a formar uma reserva própria. Ao integrar a poupança à mensalidade, os aportes tendem a ganhar regularidade e a contratação se torna mais atrativa para determinados perfis de cliente.</div>
 
 <p class="src">Fontes: ANBIMA/Datafolha 2025; Observatório Febraban 2025; ABAC/Kantar; Banco Central, Panorama do Sistema de Consórcios 2024 (data-base dez/2024); CNC.</p>
 
 <h2 id="jornada">Jornada</h2>
 
-<p>A ideia é que o cliente sinta que está pagando o bem e, ao mesmo tempo, montando uma reserva que é dele.</p>
+<p>A jornada foi desenhada para que o cliente perceba que, ao pagar o bem, também constrói uma reserva própria.</p>
 
 <ol>
-  <li>Na contratação, o cliente escolhe um consórcio elegível e decide se quer ativar o Minha Reserva. A tela separa a prestação, o investimento programado e a simulação das obrigações futuras.</li>
-  <li>Depois, os aportes vão para o CDB automaticamente, conforme a autorização dada. No app, o cliente acompanha saldo, rentabilidade, aportes feitos e quanto a reserva já representa da carta de crédito.</li>
-  <li>Com o saldo crescendo, ele simula usos para o dinheiro, como dar um lance ou, se for contemplado por sorteio, amortizar o saldo devedor.</li>
-  <li>Por fim, pode resgatar a reserva para uma necessidade ou usá-la em lance e amortização, dentro das regras do consórcio.</li>
+  <li>Na contratação, o cliente escolhe um consórcio elegível e decide se deseja ativar o Minha Reserva. A tela apresenta separadamente a prestação, o investimento programado e a simulação das obrigações futuras.</li>
+  <li>Na fase de acumulação, os aportes são direcionados automaticamente ao CDB, conforme a autorização do cliente, que acompanha no aplicativo o saldo, a rentabilidade, os aportes realizados e a proporção da reserva em relação à carta de crédito.</li>
+  <li>No planejamento, o cliente simula usos para o saldo, como ofertar um lance ou, em caso de contemplação por sorteio, amortizar o saldo devedor.</li>
+  <li>Na utilização, a reserva pode ser resgatada para uma necessidade ou empregada em lance e amortização, conforme as regras aplicáveis.</li>
 </ol>
 
-<p>O protótipo abaixo é navegável. Use as abas para ver as quatro telas.</p>
+<p>As telas abaixo seguem a ordem da jornada.</p>
 <div class="proto"><iframe src="https://thus-album-56330623.figma.site/" title="Protótipo interativo do Minha Reserva" loading="lazy"></iframe></div>
 <p class="src"><a href="https://thus-album-56330623.figma.site/" target="_blank" rel="noopener">Abrir o protótipo em uma nova aba</a></p>
 
 <h2 id="publico">Público</h2>
 
-<p>O produto é para quem quer e consegue pagar, todo mês, a parcela reduzida do consórcio mais um aporte programado. Esse cliente precisa de duas coisas: ajuda para criar e manter o hábito de poupar, por meio de um compromisso mensal, e acesso à reserva quando surgir um imprevisto, sem ter de desistir do consórcio.</p>
+<p>O produto se destina a clientes com interesse e capacidade financeira para manter, mensalmente, a parcela reduzida do consórcio e um aporte programado. Esse público tem duas necessidades: apoio para criar e manter o hábito de poupar, por meio de um compromisso recorrente, e acesso à reserva em caso de imprevisto, sem precisar desistir do consórcio.</p>
 
 <h2 id="produto">Produto</h2>
 
-<p>O Minha Reserva junta dois produtos que o Itaú já vende, o consórcio e o investimento programado, numa contratação só.</p>
+<p>O Minha Reserva reúne em uma única contratação dois produtos que o Itaú já oferece: o consórcio e o investimento programado.</p>
 
-<p>Ao contratar o consórcio pelo app, o cliente ativa o Minha Reserva e escolhe um aporte mensal que caiba no orçamento. O pagamento passa a ter dois destinos: a parcela do consórcio e um CDB de liquidez diária. No exemplo das telas, um consórcio de veículo de R$ 100.000 em 60 meses tem parcela reduzida de R$ 1.239. Com um aporte de R$ 500, o cliente paga R$ 1.739 por mês.</p>
+<p>Ao contratar o consórcio pelo aplicativo, o cliente ativa o Minha Reserva e define um aporte mensal compatível com o seu orçamento. O valor pago passa a ser destinado à parcela do consórcio e a um CDB de liquidez diária. No exemplo das telas, um consórcio de veículo de R$ 100.000 em 60 meses tem parcela reduzida de R$ 1.239. Com um aporte de R$ 500, o desembolso mensal totaliza R$ 1.739.</p>
 
-<p>O desenho segue estas regras:</p>
+<p>O desenho do produto segue as seguintes regras:</p>
 <ul>
-  <li>Os aportes são automáticos, e o cliente vê a reserva crescer sem precisar investir à mão todo mês.</li>
-  <li>Consórcio e CDB são contratos juridicamente independentes. A adesão é voluntária, o dinheiro acumulado é só do cliente, e resgatar o investimento não extingue as obrigações do consórcio.</li>
-  <li>O que deixa de ser pago ao grupo durante a parcela reduzida continua sujeito à recomposição prevista em contrato. Por isso a tela mostra em separado a prestação, o aporte programado e uma simulação das obrigações futuras.</li>
+  <li>Os aportes são automáticos, e o cliente acompanha a evolução da reserva sem precisar realizar aplicações manuais a cada mês.</li>
+  <li>Consórcio e CDB são contratos juridicamente independentes. A adesão é voluntária, os recursos acumulados pertencem exclusivamente ao cliente e o resgate do investimento não extingue as obrigações do consórcio.</li>
+  <li>Os valores não pagos ao grupo durante o período de parcela reduzida continuam sujeitos à recomposição prevista em contrato. Por isso, a tela exibe separadamente a prestação, o aporte programado e uma simulação das obrigações futuras.</li>
 </ul>
 
 <h2 id="concorrencia">Concorrência</h2>
@@ -208,21 +210,21 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--tx);
 <table>
   <thead><tr><th>Empresa</th><th>O que oferece hoje</th></tr></thead>
   <tbody>
-    <tr><td>Nubank</td><td>Caixinhas para organizar investimentos por objetivo, com acompanhamento de saldo e rendimento.</td></tr>
-    <tr><td>Porto</td><td>Ferramentas para quem já tem consórcio, como consulta, acompanhamento e simulação de lances.</td></tr>
-    <tr><td>Itaú</td><td>Investimentos variados e consórcios em várias modalidades, como parcela reduzida e lance fixo. Como são produtos do próprio banco, aqui o risco é canibalização: parte do dinheiro aplicado no Minha Reserva pode ser o que o cliente já investiria no Itaú, e parte das vendas pode ser de consórcios que ele contrataria de qualquer jeito. Nesses casos, o banco não ganha receita nova.</td></tr>
+    <tr><td>Nubank</td><td>Caixinhas que organizam investimentos por objetivo, com acompanhamento de saldo e rendimento.</td></tr>
+    <tr><td>Porto</td><td>Funcionalidades para consorciados, como consulta, acompanhamento e simulação de lances.</td></tr>
+    <tr><td>Itaú</td><td>Ampla oferta de investimentos e consórcios em diversas modalidades, como parcela reduzida e lance fixo. Por se tratar de produtos do próprio banco, o risco é de canibalização: parte dos recursos aplicados no Minha Reserva pode corresponder a valores que o cliente já investiria no Itaú, e parte das vendas pode vir de consórcios que seriam contratados de todo modo. Nesses casos, não há geração de receita nova.</td></tr>
   </tbody>
 </table>
 
-<p>O diferencial do Minha Reserva é ligar a reserva ao consórcio. Com o aporte programado, o cliente não precisa decidir todo mês se vai investir. A reserva fica associada a um objetivo, o que pode ajudar a preservá-la, e o saldo pode ir direto para lances e amortizações. Ver saldo, aportes e obrigações do consórcio na mesma tela também pode ajudar o cliente a manter os aportes e a entender a própria situação financeira.</p>
+<p>O diferencial do Minha Reserva está na vinculação entre a reserva e o consórcio. O aporte programado elimina a decisão mensal de investir ou não. A associação da reserva a um objetivo pode estimular sua preservação, e a integração facilita o uso do saldo em lances e amortizações. A visualização conjunta de saldo, aportes e obrigações do consórcio também pode favorecer a persistência dos aportes e a compreensão financeira do cliente.</p>
 
 <h3>Por que não poupar por conta própria?</h3>
 
-<p>Dá para chegar a um resultado financeiro parecido contratando um consórcio com parcela reduzida e investindo por fora. A aposta é que a experiência integrada e o compromisso de pagar todo mês façam mais clientes aderirem e manterem os aportes. É essa hipótese que o MVP precisa testar.</p>
+<p>O cliente pode obter um resultado financeiro semelhante ao contratar um consórcio com parcela reduzida e investir separadamente. A premissa do Minha Reserva é que a experiência integrada e o compromisso comportamental aumentem a adesão e a persistência dos aportes. Essa é a hipótese que o MVP deve testar.</p>
 
 <h2 id="negocio">Negócio</h2>
 
-<p>O Itaú ganha em duas frentes: a receita de administração dos novos consórcios e a margem sobre o dinheiro novo captado em CDB.</p>
+<p>O produto gera valor para o Itaú por duas vias: a receita de administração dos novos consórcios e a margem financeira sobre a captação incremental em CDB.</p>
 
 <table>
   <thead><tr><th>Premissa</th><th class="n">Valor</th></tr></thead>
@@ -237,9 +239,9 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--tx);
   </tbody>
 </table>
 
-<p>O modelo foi simplificado. As adesões estão distribuídas igualmente ao longo do ano, o saldo ignora reajustes, cancelamentos, resgates e rendimentos, e a receita de administração entra de forma linear ao longo do contrato.</p>
+<p>O modelo adota simplificações: as adesões são distribuídas uniformemente ao longo do ano, o saldo desconsidera reajustes, cancelamentos, resgates e rendimentos, e a receita de administração é reconhecida de forma linear ao longo do contrato.</p>
 
-<p>No cenário base, o resultado incremental no primeiro ano é de R$ 1,11 milhão, e as vendas de consórcio do banco crescem 1,20%.</p>
+<p>No cenário base, o potencial econômico incremental no primeiro ano é de R$ 1,11 milhão, com crescimento de 1,20% nas vendas de consórcio do banco.</p>
 
 <table class="scen">
   <thead><tr><th>Indicador</th><th class="n">Conservador</th><th class="n">Base</th><th class="n">Otimista</th></tr></thead>
@@ -260,11 +262,11 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--tx);
   </tbody>
 </table>
 
-<p class="src">* Premissas próprias para cada cenário. Fontes: ABAC (fev/2026), 1,91 milhão de cotas de veículos leves vendidas em 2025; NeoFeed (out/2022), 118 mil cotas vendidas pelo Itaú num mercado de 1,85 milhão no 1º semestre de 2022. Usei a participação histórica de cerca de 6,4% como proxy para o mercado de veículos leves. Elegibilidade financeira, ativação e vendas incrementais são premissas de cada cenário. Os valores são estimativas e ainda precisam ser validados.</p>
+<p class="src">* Premissas próprias por cenário. Fontes: ABAC (fev/2026), 1,91 milhão de cotas de veículos leves vendidas em 2025; NeoFeed (out/2022), 118 mil cotas vendidas pelo Itaú em um mercado de 1,85 milhão no 1º semestre de 2022. A participação histórica de cerca de 6,4% foi utilizada como proxy para o mercado de veículos leves. Elegibilidade financeira, ativação e vendas incrementais são premissas de cada cenário. Os valores são estimados e estão sujeitos a validação.</p>
 
 <h2 id="mvp">MVP</h2>
 
-<p>O objetivo é validar o comportamento do cliente antes de ampliar a integração. O plano tem quatro fases.</p>
+<p>O objetivo do MVP é validar o comportamento do cliente antes de ampliar a integração. O plano está dividido em quatro fases.</p>
 
 <h3>1. Preparação</h3>
 <ul>
@@ -284,42 +286,42 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--tx);
 
 <h3>3. Validação</h3>
 <ul>
-  <li>Comparar com clientes que contratam o consórcio reduzido e um investimento automático comum, sem integração.</li>
+  <li>Comparar o desempenho com o de clientes que contratam o consórcio reduzido e um investimento automático convencional, sem integração.</li>
   <li>Medir adesão, persistência dos aportes e captação incremental.</li>
-  <li>Acompanhar resgates, cancelamentos de aportes e riscos operacionais.</li>
+  <li>Avaliar resgates, cancelamentos de aportes e riscos operacionais.</li>
 </ul>
 
 <h3>4. Expansão</h3>
 <ul>
   <li>Levar o produto a outros grupos e modalidades de consórcio.</li>
   <li>Personalizar aportes e metas de acumulação.</li>
-  <li>Melhorar os simuladores e as recomendações de planejamento.</li>
+  <li>Aprimorar os simuladores e as recomendações de planejamento.</li>
 </ul>
 
 <h2 id="metricas">Métricas e riscos</h2>
 
-<div class="note"><b>North Star.</b> Clientes com reserva ativa e três aportes mensais seguidos. Conta como sucesso o cliente que continua acumulando, ou que usa a reserva em lances, amortizações e imprevistos sem sair do consórcio.</div>
+<div class="note"><b>North Star.</b> Clientes com reserva ativa e três aportes mensais consecutivos. Considera-se sucesso o cliente que mantém a acumulação ou que utiliza a reserva em lances, amortizações e imprevistos sem deixar o consórcio.</div>
 
 <h3>Adoção e comportamento</h3>
 <ul>
   <li>Taxa de ativação entre os clientes elegíveis.</li>
-  <li>Persistência dos aportes depois de 3, 6, 12 e 24 meses.</li>
+  <li>Persistência dos aportes após 3, 6, 12 e 24 meses.</li>
   <li>Saldo médio acumulado por cliente.</li>
   <li>Taxa de retomada dos aportes.</li>
 </ul>
 
 <h3>Uso da reserva</h3>
 <ul>
-  <li>Parcela das reservas usada em lances e amortizações.</li>
-  <li>Permanência no consórcio depois de um resgate antecipado.</li>
-  <li>Índice de exclusão dos participantes comparado ao do grupo de controle.</li>
+  <li>Percentual das reservas utilizado em lances e amortizações.</li>
+  <li>Permanência no consórcio após resgates antecipados.</li>
+  <li>Índice de exclusão dos participantes em comparação com o grupo de controle.</li>
 </ul>
 
 <h3>Resultado econômico</h3>
 <ul>
-  <li>Novos consórcios vendidos por causa da funcionalidade.</li>
-  <li>Captação líquida adicional trazida pela funcionalidade.</li>
-  <li>Contribuição incremental, já descontados os custos.</li>
+  <li>Novos consórcios originados pela funcionalidade.</li>
+  <li>Captação líquida adicional gerada pela funcionalidade.</li>
+  <li>Contribuição incremental líquida de custos.</li>
 </ul>
 
 <h3>Riscos</h3>
@@ -336,7 +338,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--tx);
 
 <h2 id="simulador">Simulador</h2>
 
-<p>Versão simplificada da tela "Simular a reserva", com o IR regressivo do CDB. A reserva rende 100% do CDI, e a carta de crédito entra só para comparar o saldo com o valor do bem.</p>
+<p>Versão simplificada da tela "Simular a reserva", com aplicação da tabela regressiva de IR do CDB. A reserva rende 100% do CDI, e a carta de crédito é utilizada apenas para comparar o saldo com o valor do bem.</p>
 
 <div class="sim">
   <div class="field"><label for="aporte">Aporte mensal</label><input type="range" id="aporte" min="100" max="3000" step="50" value="500"><output id="o-aporte"></output></div>
@@ -365,7 +367,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--tx);
 <hr>
 
 <p class="src">Fontes: Demonstrações Financeiras IFRS do Itaú, Nota 22, 2025; comunicado de lançamento de modalidades de consórcio, maio de 2026; ANBIMA/Datafolha 2025; Observatório Febraban 2025; ABAC/Kantar; ABAC (fev/2026); Banco Central, Panorama do Sistema de Consórcios 2024 (data-base dez/2024); CNC (out/2026); NeoFeed (out/2022).</p>
-<p class="src">As telas do aplicativo e o simulador são ilustrativos. Este é um case de produto conceitual, sem vínculo oficial com as instituições citadas.</p>
+<p class="src">As telas do aplicativo e o simulador são ilustrativos. Case de produto conceitual, sem vínculo oficial com as instituições citadas.</p>
 
 </main>
 
