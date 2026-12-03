@@ -47,8 +47,8 @@ body{overflow-x:hidden}
 .proto{position:relative;z-index:2;background:#fff;width:100vw;max-width:none!important;margin:28px 0 8px calc(50% - 50vw);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .proto iframe{display:block;width:100%;max-width:1280px;margin:0 auto;height:760px;border:0}
 @media(min-width:1120px){.proto{margin-left:calc(180px - 50vw)}}
-.toc{transition:opacity .2s}
-.toc.hide{opacity:0;pointer-events:none}
+.toc{transition:transform .4s ease,opacity .4s ease}
+.toc.hide{transform:translateX(-120vw);opacity:0;pointer-events:none}
 @media(max-width:700px){.proto iframe{height:680px}h1{font-size:34px}.lead{font-size:18px}.page{padding-top:64px}}
 .sim{margin:20px 0 8px;border-top:1px solid var(--tx)}
 .field{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--ln)}
@@ -468,7 +468,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--tx);
   ['aporte','prazo','cdi','carta'].forEach(id => $(id).addEventListener('input', calc));
   calc();
   const toc=document.querySelector('.toc'), proto=document.querySelector('.proto');
-  const syncToc=()=>{ if(!toc||!proto) return; const r=proto.getBoundingClientRect(), t=toc.getBoundingClientRect(); toc.classList.toggle('hide', r.top < t.bottom + 24 && r.bottom > t.top - 24); };
+  const syncToc=()=>{ if(!toc||!proto) return; const r=proto.getBoundingClientRect(), t=toc.getBoundingClientRect(); toc.classList.toggle('hide', r.top < t.bottom + 160 && r.bottom > t.top - 40); };
   addEventListener('scroll',syncToc,{passive:true}); addEventListener('resize',syncToc); syncToc();
   const links=[...document.querySelectorAll('.toc a')];
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-20% 0px -70% 0px'});
