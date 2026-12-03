@@ -9,56 +9,57 @@
 @font-face{font-family:'IBM Plex Sans';src:url('fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2');font-weight:500}
 @font-face{font-family:'IBM Plex Sans';src:url('fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');font-weight:600}
 @font-face{font-family:'IBM Plex Sans';src:url('fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2');font-weight:700}
-:root{--tx:#37352f;--mu:#787774;--ln:#e9e9e7;--bg2:#f7f7f5;--or:#ec7000}
+:root{--tx:#141414;--mu:#6e6e6e;--ln:#e7e7e7;--bg2:#fafafa;--or:#ec7000}
 *,*::before,*::after{box-sizing:border-box;border-radius:0!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--tx);font:16px/1.65 'IBM Plex Sans',-apple-system,Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.page{max-width:760px;margin:0 auto;padding:72px 24px 96px}
-h1{font-size:40px;line-height:1.2;font-weight:700;margin:0 0 20px}
-h2{font-size:24px;line-height:1.3;font-weight:600;margin:48px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--ln)}
-h3{font-size:18px;font-weight:600;margin:28px 0 4px}
-p{margin:8px 0}
-a{color:var(--tx);text-decoration:underline;text-decoration-color:#c9c8c4;text-underline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:#fff;color:var(--tx);font:16px/1.7 'IBM Plex Sans',-apple-system,Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:680px;margin:0 auto;padding:96px 24px 120px}
+h1{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:0 0 12px}
+.byline{color:var(--mu);font-size:14px;margin:0 0 40px}
+.lead{font-size:20px;line-height:1.55;margin:0 0 16px}
+h2{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:80px 0 12px}
+h3{font-size:16px;font-weight:600;margin:32px 0 4px}
+p{margin:10px 0}
+a{color:inherit;text-decoration:underline;text-decoration-color:#c8c8c8;text-underline-offset:3px}
 a:hover{text-decoration-color:var(--or)}
-ul,ol{margin:8px 0;padding-left:24px}
-li{margin:4px 0}
+ul,ol{margin:10px 0;padding-left:20px}
+li{margin:6px 0}
 b{font-weight:600}
-.props{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:8px 0;margin-bottom:24px;font-size:14px}
-.props div{display:flex;padding:3px 0}
-.props span{width:120px;color:var(--mu)}
-.toc{display:flex;flex-direction:column;margin:20px 0 8px;font-size:14px}
-.toc a{color:var(--mu);text-decoration:none;padding:2px 0}
-.toc a:hover{color:var(--tx)}
-.src{font-size:13px;color:var(--mu);line-height:1.5}
-.callout{background:var(--bg2);border-left:3px solid var(--or);padding:14px 18px;margin:16px 0}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
-th,td{border:1px solid var(--ln);padding:7px 10px;text-align:left;vertical-align:top}
-th{background:var(--bg2);font-weight:600;color:var(--mu)}
+.toc{display:none}
+@media(min-width:1120px){
+  .page{max-width:1000px;padding-left:320px}
+  .toc{display:flex;flex-direction:column;position:fixed;top:96px;width:200px;margin-left:-300px;font-size:13.5px;line-height:1.4}
+  .toc a{color:var(--mu);text-decoration:none;padding:5px 0}
+  .toc a:hover,.toc a.on{color:var(--tx)}
+  .page>*:not(.toc){max-width:680px}
+}
+.src{font-size:13px;color:var(--mu);line-height:1.55}
+.note{border-left:2px solid var(--tx);padding:2px 0 2px 18px;margin:24px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+th,td{padding:9px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--ln)}
+th{font-weight:500;color:var(--mu);font-size:13px;border-bottom:1px solid var(--tx)}
+td+td,th+th{padding-left:16px}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tr.tot td{font-weight:600}
-.scen td:nth-child(3),.scen th:nth-child(3){background:#fdf3ea}
-hr{border:0;border-top:1px solid var(--ln);margin:48px 0 16px}
-.proto{border:1px solid var(--ln);margin:16px 0;background:var(--bg2)}
+tr.tot td{font-weight:600;border-bottom:0}
+.scen td:nth-child(3),.scen th:nth-child(3){color:var(--tx);font-weight:500}
+hr{border:0;border-top:1px solid var(--ln);margin:80px 0 20px}
+.proto{border:1px solid var(--ln);margin:20px 0 6px;background:var(--bg2)}
 .proto iframe{display:block;width:100%;height:900px;border:0}
-@media(max-width:700px){.proto iframe{height:760px}}
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
-.shots figure{margin:0}
-figcaption{font-size:13px;color:var(--mu);margin-top:6px}
-.sim{border:1px solid var(--ln);padding:6px 16px;margin:16px 0}
-.field{display:grid;grid-template-columns:150px 1fr 130px;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln)}
-.field:last-child{border-bottom:0}
+@media(max-width:700px){.proto iframe{height:760px}h1{font-size:34px}.lead{font-size:18px}.page{padding-top:64px}}
+.sim{margin:20px 0 8px;border-top:1px solid var(--tx)}
+.field{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--ln)}
 .field label{font-size:14px;color:var(--mu)}
-.field output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:2px;background:var(--ln);outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:18px;background:var(--or);border:0;cursor:pointer}
-input[type=range]::-moz-range-thumb{width:12px;height:18px;background:var(--or);border:0}
-#chart{display:block;width:100%;height:auto;margin-top:8px}
+.field output{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.field{grid-template-columns:1fr 110px}.field input{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:1px;background:#bdbdbd;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:16px;background:var(--tx);border:0;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--tx);border:0}
+#chart{display:block;width:100%;height:auto;margin-top:16px}
 .legend{font-size:13px;color:var(--mu)}
 .legend span{display:inline-block;width:18px;height:0;vertical-align:middle;margin:0 6px 0 14px}
 .legend .l1{border-top:2px solid var(--or);margin-left:0}
-.legend .l2{border-top:2px dashed #b9b8b4}
-.formula{font-family:Georgia,serif;font-size:18px;margin:20px 0 4px}
-@media(max-width:700px){.shots{grid-template-columns:1fr 1fr}.field{grid-template-columns:1fr 110px}.field input{grid-column:1/-1;grid-row:2}h1{font-size:32px}}
+.legend .l2{border-top:2px dashed #b5b5b5}
+.formula{font-family:Georgia,serif;font-size:18px;margin:24px 0 4px}
 /* telas do app: tela plana, sem moldura de celular */
   .phone{container-type:inline-size;width:100%;aspect-ratio:71.6/147.6;background:#1c1c1e;border-radius:16% / 7.8%;padding:3.2%;box-shadow:0 0 0 1.5px #3a3a3c inset,0 24px 50px -24px rgba(0,0,0,.35);position:relative}
   .scr{position:relative;width:100%;height:100%;background:#fff;color:#1a1a1a;border-radius:13.5% / 6.5%;overflow:hidden;font-size:5.9cqw;line-height:1.3;padding:15cqw 5.5cqw 5cqw;display:flex;flex-direction:column;gap:.62em;letter-spacing:0;text-align:left}
@@ -106,13 +107,12 @@ input[type=range]::-moz-range-thumb{width:12px;height:18px;background:var(--or);
 
 <h1>Minha Reserva</h1>
 
-<div class="props">
-  <div><span>Autor</span>João Victor Betônico</div>
-  <div><span>Tipo</span>Case de produto conceitual</div>
-  <div><span>Ano</span>2026</div>
+<p class="byline">Case de produto conceitual · João Victor Betônico · 2026</p>
 </div>
 
-<p>Minha Reserva é um aporte programado em CDB que o cliente pode ativar ao contratar um consórcio no app do Itaú. A ideia é aproveitar a mensalidade do consórcio, que o cliente já se comprometeu a pagar, para formar também uma reserva com liquidez diária.</p>
+<p class="lead">Minha Reserva é um aporte programado em CDB que o cliente pode ativar ao contratar um consórcio no app do Itaú. A ideia é aproveitar a mensalidade do consórcio, que o cliente já se comprometeu a pagar, para formar também uma reserva com liquidez diária.</p>
+
+<p>O índice de exclusão de consórcios no Brasil é de 48,6% (Banco Central, dez/2024). O Minha Reserva liga a mensalidade do consórcio a um aporte programado em CDB de liquidez diária, para o cliente formar uma reserva e usá-la em imprevistos, lances ou amortização sem sair do grupo. No cenário base, o potencial incremental para o Itaú é de R$ 1,11 milhão no primeiro ano. O MVP testa se a integração aumenta a persistência dos aportes em relação a contratar os dois produtos separados.</p>
 
 <nav class="toc">
   <a href="#porque">Por que este case</a>
@@ -130,7 +130,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:18px;background:var(--or);
 
 <h2 id="porque">Por que este case</h2>
 
-<p>Escolhi o consórcio porque é um negócio que vem crescendo no Itaú, e o banco quer que o app resolva tudo para o cliente num lugar só, apostando na integração para atrair e fidelizar. A decisão mais difícil foi chegar a um modelo de consórcio que não quebrasse nenhuma regra regulatória. A saída foi não inventar um produto novo: o Minha Reserva junta duas funcionalidades que já existem e já são regulamentadas, e o ganho vem só de unificá-las.</p>
+<p>Escolhi o consórcio porque é um negócio que vem crescendo no Itaú, e o banco quer que o app resolva tudo para o cliente num lugar só, apostando na integração para atrair e fidelizar.</p>
+
+<p>A decisão mais difícil foi o formato. O Itaú já oferece as modalidades de consórcio que existem no mercado, como lance fixo e parcela reduzida, então uma nova modalidade teria pouco a acrescentar. E qualquer mudança no funcionamento do grupo teria de respeitar a regulação de consórcios. Por isso procurei um mecanismo novo, e não um produto novo: o Minha Reserva junta duas funcionalidades que já existem e já são regulamentadas, o consórcio com parcela reduzida e o investimento programado em CDB. O ganho vem de unificá-las.</p>
 
 <h2 id="contexto">Contexto</h2>
 
@@ -166,7 +168,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:18px;background:var(--or);
 
 <p>Diante de um imprevisto, o cliente pode precisar de dinheiro na hora. O Minha Reserva quer dar esse acesso sem que ele precise sair do consórcio.</p>
 
-<div class="callout"><b>Hipótese.</b> Usar a disciplina do consórcio para formar uma reserva própria. Integrar a poupança à mensalidade pode aumentar a recorrência dos aportes e tornar a contratação mais atrativa para alguns perfis de cliente.</div>
+<div class="note"><b>Hipótese.</b> Usar a disciplina do consórcio para formar uma reserva própria. Integrar a poupança à mensalidade pode aumentar a recorrência dos aportes e tornar a contratação mais atrativa para alguns perfis de cliente.</div>
 
 <p class="src">Fontes: ANBIMA/Datafolha 2025; Observatório Febraban 2025; ABAC/Kantar; Banco Central, Panorama do Sistema de Consórcios 2024 (data-base dez/2024); CNC.</p>
 
@@ -303,7 +305,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:18px;background:var(--or);
 
 <h2 id="metricas">Métricas e riscos</h2>
 
-<div class="callout"><b>North Star.</b> Clientes com reserva ativa e três aportes mensais consecutivos. Conta como sucesso o cliente que segue acumulando, ou que usa a reserva em lances, amortizações e imprevistos sem sair do consórcio.</div>
+<div class="note"><b>North Star.</b> Clientes com reserva ativa e três aportes mensais consecutivos. Conta como sucesso o cliente que segue acumulando, ou que usa a reserva em lances, amortizações e imprevistos sem sair do consórcio.</div>
 
 <h3>Adoção e comportamento</h3>
 <ul>
@@ -468,6 +470,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:18px;background:var(--or);
   };
   ['aporte','prazo','cdi','carta'].forEach(id => $(id).addEventListener('input', calc));
   calc();
+  const links=[...document.querySelectorAll('.toc a')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('h2[id]').forEach(h=>io.observe(h));
 })();
 </script>
 </body>
